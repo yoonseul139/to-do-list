@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="container">
+      <div class="bg">
+        <div class="line">
+          <div class="title">
+            <div class="note"><img src="ToDo.png" alt="" /></div>
+            <h2>TODO LIST</h2>
+          </div>
+          <p>오늘 할 일을 내일로 미루지 말자~!!</p>
+        </div>
+      </div>
+      <section class="todo">
+        <label>오늘의 할일</label>
+        <input id="user" />
+        <button type="button" id="add" class="btn btn-outline-warning">
+          보태기
+        </button>
+      </section>
+      <section class="list">
+        <div id="taskBoard"></div>
+      </section>
+
+      <div class="memo-container">
+        <h3>📝 오늘의 메모</h3>
+        <div class="save">
+          <textarea id="memoInput" placeholder=""></textarea>
+          <button onclick="saveMemo()">save</button>
+        </div>
+        <div id="memoDisplay"></div>
+      </div>
+    </div>
+    <script src="custom2.js"></script>
+  </body>
+</html>
+<!-- 
+보통 input박스 왼편에 제목을 쓸 때 label을 사용. label, input, button 모두 인라인요소라 옆에 배치된다. 
+
+1. 필요한 html요소 가지고오기
+2-1. +버튼을 클릭하면 addTask함수로 이동함 
+2-2. addTask함수안에 할일을 입력한 값을 변수에 담음
+2-3. 입력한 값이 한 개가 아니므로 배열을 만듦 
+let taskList = [];
+2-4. 배열 안에 입력한 값을 넣음 
+
+3. 입력한 내용을 화면에 보이게 함. render함수를 만듦
+3-1. render함수에는 입력한 내용이 담겨있는 taskList배열을 순회하면서 taskBoard에 내용이 화면에 보이게 함
+3-2. 자바스크립트에는 태그를 직접 추가할 수 없으므로 변수안에 담음(result)
+3-3. taskBoard에 innerHTML을 이용해서 result를 추가함
+
+check버튼을 클릭하면,
+4-1. complete함수로 이동시킴
+<button onclick="complete()">
+자바스크립트에서는 click에 on을 붙임
+클릭하면 complete라는 함수를 호출해라, 라는 의미
+4-2. isComplete값이 true, false로 해서
+true이면 task-done클래스를 넣고
+false이면 클래스를 넣지 않으려고 함
+그래서 addTask함수를 수정
+객체형태로 수정함
+4-3. render함수에 if문을 이용해서
+task.isComplete가 true랑 같으면 task-done이 있는 html을 보이게 하고
+task.isComplete가 false이면 task-done이 없는 html을 보이게 함
+4-4. check버튼을 클릭하면 complete로 넘어오고
+task.isComplete를 true로 변경함
+4-5.그런데 문제는 어떤 check버튼을 클릭하든 간에
+task.isComplete가 전부 true로 변경됨
+(순번을 만들어서 해당 순번에 있는 check를 클릭했을 때만 true로 변경되게 해야 됨)
+
+해당 순번은 Date.now를 이용해서 고유번호를 만들려고 함
+Date.now(); 1970년 1월 1일 0시 0분 0초부터 현재까지 경과된 밀리초 의미함
+
+5-1 delete버튼을 클릭하면 deleteTask함수로 이동 =>
+순번 고유번호인 task.id를 가지고 옴
+5-2 deleteTask함수는 task.id를 받는 변수를 선언 : id
+5-3 filter를 이용해서 id가 같지 않은 것을 남김
+id가 같은 항목은 삭제이므로 화면에 보이면 안 됨
+id가 틀린 항목은 화면에 보여야 함
+
+
+동기식 :: 작업을 순차적으로 처리하는 방식
+(요청을 보내고 응답을 받은 후 다음 동작을 실행)
+(자바스크립트는 기본적으로 동기식)
+
+비동기식 :: 
+(요청을 보내고 응답을 기다리지 않고 다음 동작을 실행)
+교통정보, 날씨정보 등 api
+-->
